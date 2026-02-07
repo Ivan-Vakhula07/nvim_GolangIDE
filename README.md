@@ -180,29 +180,29 @@ require("plugin_config.gh")
 
 
 
-Вот как пошагово найти `LEETCODE_SESSION` и `csrftoken` из cookies на сайте LeetCode:
+ `LEETCODE_SESSION` и `csrftoken` з cookies на сайте LeetCode:
 
 ---
 
-## 🔍 Шаги для получения `LEETCODE_SESSION` и `csrftoken`:
+## 🔍 Кроки отримання `LEETCODE_SESSION` і `csrftoken`:
 
-### ✅ Вариант 1: Через инструменты разработчика браузера (ручной способ)
+### ✅ Вариант 1: Через інструменти розробника браузера (ручний способ)
 
-1. **Открой [leetcode.com](https://leetcode.com)** и войди в свой аккаунт.
-2. Нажми `F12` или `Ctrl+Shift+I`, чтобы открыть инструменты разработчика.
-3. Перейди во вкладку **Application** (в Chrome) или **Хранилище > Cookies** (в Firefox).
-4. Слева найди раздел **Cookies → [https://leetcode.com](https://leetcode.com)**
-5. В таблице найди строки:
+1. **Відкрий [leetcode.com](https://leetcode.com)** і знайди свій аккаунт.
+2. Нажми `F12` чи `Ctrl+Shift+I`, щоб відкрити інструменти разробника.
+3. Перейди у вкладку **Application** (в Chrome) или **Хранилище > Cookies** (в Firefox).
+4. Зліва найди раздел **Cookies → [https://leetcode.com](https://leetcode.com)**
+5. В таблице знайди речення:
 
    * `LEETCODE_SESSION`
    * `csrftoken`
-6. Скопируй **значения** (Value) из этих строк.
+6. Скопіюй **значения** (Value) из этих строк.
 
 ---
 
-### ✅ Вариант 2: Через расширение браузера (проще)
+### ✅ Вариант 2: через розширення браузера(проще)
 
-#### Если используешь **Chrome**:
+####  **Chrome**:
 
 1. Установи [EditThisCookie](https://chrome.google.com/webstore/detail/editthiscookie/fngmhnnpilhplaeedifhccceomclgfbg)
 2. Перейди на [leetcode.com](https://leetcode.com) и нажми на иконку EditThisCookie.
@@ -210,17 +210,17 @@ require("plugin_config.gh")
 
    * `LEETCODE_SESSION`
    * `csrftoken`
-4. Скопируй их значения.
+4. Скопіюй їх значення.
 
 ---
 
-После этого вставь значения в файл `~/.leetcode/leetcode.config.json` вот так:
+После того встав значення в файл `~/.leetcode/leetcode.config.json` вот так:
 
 ```json
 {
   "cookies": {
-    "LEETCODE_SESSION": "скопированное_значение",
-    "csrftoken": "скопированное_значение"
+    "LEETCODE_SESSION": "скопійоване значення",
+    "csrftoken": "скопійоване значення"
   },
   "leetcode_base_url": "https://leetcode.com",
   "user": {
@@ -229,18 +229,17 @@ require("plugin_config.gh")
 }
 ```
 
-Чтобы интегрировать Exercism с Neovim и работать над задачами прямо в редакторе, можно использовать плагин [exercism.nvim](https://github.com/2KAbhishek/exercism.nvim). Этот плагин предоставляет команды и привязки клавиш для управления упражнениями Exercism непосредственно из Neovim.([GitHub][1])
+Щоб інтегрувати Exercism с Neovim і працювати  над задачами прямо в редакторе, можна використовувати плагін  [exercism.nvim](https://github.com/2KAbhishek/exercism.nvim). Цей плагін предоставляє команди і привязки клавіш для управління вправами  Exercism безпосередньо из Neovim.([GitHub][1])
 
 ---
 
-### ⚙️ Требования
+### ⚙️ Вимоги
 
-Перед установкой плагина убедитесь, что выполнены следующие условия:
 
-1. **Установлен и настроен Exercism CLI**:
+1. **Установлений і налаштований  Exercism CLI**:
 
-   * Скачайте и установите Exercism CLI с официального сайта.
-   * Сконфигурируйте его с помощью команды:
+   * Скачайте и установіть Exercism CLI с офіційного сайту.
+   * далі:
 
      ```bash
      exercism configure --token=<your-api-token>
@@ -248,16 +247,16 @@ require("plugin_config.gh")
 
 2. **Установлены зависимости Neovim**:
 
-   * Плагины:
+   * Плагіни:
 
-     * [`utils.nvim`](https://github.com/2KAbhishek/utils.nvim) — для вспомогательных функций.
-     * [`termim.nvim`](https://github.com/2KAbhishek/termim.nvim) — для поддержки терминала (опционально).
+     * [`utils.nvim`](https://github.com/2KAbhishek/utils.nvim) — для додаткових функцій.
+     * [`termim.nvim`](https://github.com/2KAbhishek/termim.nvim) — для підтримкт термінала (опційно).
 
 ---
 
-### 📦 Установка плагина
+### 📦 Налаштування плагина
 
-Если вы используете менеджер плагинов [lazy.nvim](https://github.com/folke/lazy.nvim), добавьте следующий блок в вашу конфигурацию:([Reddit][2])
+Якщо ви використовуєте [lazy.nvim](https://github.com/folke/lazy.nvim), добавьте следующий блок в вашу конфигурацию:([Reddit][2])
 
 ```lua
 {
@@ -291,26 +290,17 @@ require("plugin_config.gh")
 ```
 
 
-
-Убедитесь, что вы также установили и настроили зависимости `utils.nvim` и `termim.nvim`.([GitHub][1])
+Переконайтеся, що ви також встановили і налаштували залежності  `utils.nvim` и `termim.nvim`
 
 ---
 
 ### 🛠️ Использование
 
-После установки плагина доступны следующие команды:
 
-* `:ExercismLanguages` — список доступных языков.
-* `:ExercismList [язык]` — список упражнений для указанного языка.
-* `:ExercismTest` — запуск тестов для текущего упражнения.
-* `:ExercismSubmit` — отправка решения упражнения.([GitHub][1])
-
-Если вы включили `add_default_keybindings`, то также доступны следующие сочетания клавиш:([GitHub][1])
-
-* `<leader>exa` — список языков.
-* `<leader>exl` — список упражнений.
-* `<leader>ext` — запуск тестов.
-* `<leader>exs` — отправка решения.([GitHub][1])
+* `:ExercismLanguages` — список доступних мов.
+* `:ExercismList [язык]` — список вправ певної мови.
+* `:ExercismTest` — запуск тестів для вправи.
+* `:ExercismSubmit` — відправка рішенням
 
 ---
 
@@ -318,16 +308,6 @@ require("plugin_config.gh")
 
 * Для улучшенного опыта рекомендуется использовать [tmux-tea](https://github.com/2kabhishek/tmux-tea), который позволяет запускать каждое упражнение в отдельной сессии tmux.
 * Убедитесь, что ваш рабочий каталог Exercism (`exercism_workspace`) соответствует настройкам CLI.([GitHub][1])
-
----
-
-Если вам нужна помощь с установкой зависимостей или настройкой плагина, пожалуйста, сообщите, и я предоставлю подробные инструкции.
-
-[1]: https://github.com/2KAbhishek/exercism.nvim?utm_source=chatgpt.com "2KAbhishek/exercism.nvim: Exercism Meets Neovim - GitHub"
-[2]: https://www.reddit.com/r/dotnet/comments/1czewmh/neovim_and_the_dotnetcli_workflow_integration/?utm_source=chatgpt.com "NeoVim and the dotnet-cli workflow integration - Reddit"
-
-
-Да, команда:
 
 ```bash
 exercism configure --token=ВАШ_ТОКЕН
@@ -390,18 +370,18 @@ nvim ~/exercism/go/hello-world
 
 ### 🧠 Что дальше:
 
-Внутри директории `hello-world` обычно будет:
+Всередині директорії `hello-world` обычно будет:
 
 * Файл `hello_world.go` — ваш код.
-* Файл `hello_world_test.go` — тесты, которые вы должны пройти.
-* `README.md` — описание задания.
+* Файл `hello_world_test.go` — тести, які повинні пройти.
+* `README.md` — опис завдання.
 
 ### 🚀 Полезные команды (если `exercism.nvim` настроен):
 
 * `:ExercismTest` — запустить тесты для текущего упражнения.
 * `:ExercismSubmit` — отправить решение после завершения.
 
-Хотите, я покажу пример, как решить `hello-world` на Go?
+приклад на `hello-world` на Go?
 
 
 ┌────(mehanic (84.146.19.253) [No SSH] [No VPN] [🔹 no_active_playbook] [ansible_core:2.18.5])────(~)
@@ -409,9 +389,9 @@ nvim ~/exercism/go/hello-world
 
 You have configured the Exercism command-line client:
 
-Config dir:                       /home/mehanic/.config/exercism
+Config dir:                       /../../.config/exercism
 Token:         (-t, --token)      f515b07e-557f-429a-ad89-4c31b5f5e254
-Workspace:     (-w, --workspace)  /home/mehanic/exercism
+Workspace:     (-w, --workspace)  /../../exercism
 API Base URL:  (-a, --api)        https://api.exercism.org/v1
 
 
@@ -419,10 +399,10 @@ API Base URL:  (-a, --api)        https://api.exercism.org/v1
  └> $ exercism download --track=go --exercise=hello-world
 
 Downloaded to
-/home/mehanic/exercism/go/hello-world
+/../../exercism/go/hello-world
 
 ┌────(mehanic (84.146.19.253) [No SSH] [No VPN] [🔹 no_active_playbook] [ansible_core:2.18.5])────(~)
- └> $ cd /home/mehanic/exercism/
+ └> $ cd /../../exercism/
 
 ┌────(mehanic (84.146.19.253) [No SSH] [No VPN] [🔹 no_active_playbook] [ansible_core:2.18.5])────(~/exercism)
  └> $ ls
@@ -449,7 +429,7 @@ hello-world
    Your solution was submitted successfully!
    View it at: https://exercism.org/tracks/go/exercises/hello-world/solutions/your-username
    ```
-3. Exercism может дать вам:
+3. Exercism може дати вам:
 
    * **отзыв от ментора** (если трек менторируемый),
    * **автоматический фидбек** (если нет менторов),
@@ -468,48 +448,4 @@ hello-world
 ```vim
 :ExercismList
 ```
-
-Это покажет список доступных упражнений. Выберите следующее — и скачайте его через `:ExercismDownload`, либо просто нажмите на него, если у вас настроено действие выбора.
-
----
-
-Хотите, чтобы следующий шаг (загрузка и открытие нового упражнения) происходил автоматически после `:ExercismSubmit`?
-
-
-
- └> $ sudo su
-┌───(root@SkyNet)-[/etc/ansible]
-└─# nvim                
-┌───(root@SkyNet)-[/etc/ansible]
-└─# nvim
-!
-┌───(root@SkyNet)-[/etc/ansible]
-└─# nvim
-┌───(root@SkyNet)-[/etc/ansible]
-└─# exit      
-
-┌────(mehanic (84.146.19.253) [No SSH] [No VPN] [🔹 no_active_playbook] [ansible_core:2.18.5])────(/etc/ansible)
- └> $ sudo nvim
-
-┌────(mehanic (84.146.19.253) [No SSH] [No VPN] [🔹 no_active_playbook] [ansible_core:2.18.5])────(/etc/ansible)
- └> $ sudo su
-┌───(root@SkyNet)-[/etc/ansible]
-└─# touch zvim.sh           
-┌───(root@SkyNet)-[/etc/ansible]
-└─# sudo mkdir -p /root/.config          
-┌───(root@SkyNet)-[/etc/ansible]
-└─# cd       
-┌───(root@SkyNet)-[~]
-└─# cd .config   
-┌───(root@SkyNet)-[~/.config]
-└─# ls
-envman  ettercap_gtk  fish  go  google-chrome  gtk-3.0  helm  ibus  incus  k9s  libreoffice  mc  pulse  sniffnet  wireshark
-┌───(root@SkyNet)-[~/.config]
-└─#     
-┌───(root@SkyNet)-[~/.config]
-└─# ln -s /home/mehanic/.config/nvim /root/.config/nvim
-┌───(root@SkyNet)-[~/.config]
-└─# nvim                
-┌───(root@SkyNet)-[~/.config]
-└─# exit      
 
